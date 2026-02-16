@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oil Change Manager - Register</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div class="titlebar-title">
+      <span class="oil-icon">🛢️</span>
+      Oil Change Manager
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" onclick="electronAPI.minimizeWindow()">─</button>
+      <button class="titlebar-btn" onclick="electronAPI.maximizeWindow()">☐</button>
+      <button class="titlebar-btn close" onclick="electronAPI.closeWindow()">✕</button>
+    </div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Left Brand Panel -->
+    <div class="auth-brand">
+      <div class="oil-droplets">
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+      </div>
+      <div class="brand-content">
+        <div class="brand-logo">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4C32 4 24 16 24 24C24 28.4183 27.5817 32 32 32C36.4183 32 40 28.4183 40 24C40 16 32 4 32 4Z" fill="currentColor" opacity="0.9"/>
+            <rect x="20" y="34" width="24" height="22" rx="4" fill="currentColor"/>
+            <rect x="26" y="40" width="12" height="4" rx="1" fill="#d97706" opacity="0.5"/>
+            <rect x="26" y="48" width="8" height="4" rx="1" fill="#d97706" opacity="0.5"/>
+            <circle cx="32" cy="28" r="3" fill="#d97706" opacity="0.6"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">Oil<span>Change</span></h1>
+        <p class="brand-subtitle">Join our professional team and<br>manage operations efficiently</p>
+        
+        <div class="brand-features">
+          <div class="brand-feature">
+            <div class="brand-feature-icon">🔐</div>
+            <div class="brand-feature-text">
+              <strong>Secure Access</strong>
+              Role-based permission system
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="brand-feature-icon">👥</div>
+            <div class="brand-feature-text">
+              <strong>Team Collaboration</strong>
+              Multi-user support & activity logs
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="brand-feature-icon">📱</div>
+            <div class="brand-feature-text">
+              <strong>Modern Interface</strong>
+              Intuitive design for every user
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-wrapper">
+        <div class="auth-form-header">
+          <h2>Create Account ✨</h2>
+          <p>Fill in your details to get started with Oil Change Manager</p>
+        </div>
+
+        <div id="registerAlert" class="auth-alert">
+          <span class="alert-icon"></span>
+          <span class="alert-message"></span>
+        </div>
+
+        <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <span class="input-icon">👤</span>
+            <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" autocomplete="off" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <span class="input-icon">📧</span>
+            <input type="text" class="form-input" id="username" placeholder="Choose a username" autocomplete="off" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <span class="input-icon">🏷️</span>
+            <select class="form-select" id="role">
+              <option value="Staff">Staff / Technician</option>
+              <option value="Manager">Manager</option>
+              <option value="Administrator">Administrator</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="password" placeholder="Create a password (min 6 chars)" required minlength="6">
+            <button type="button" class="password-toggle" onclick="togglePassword('password')">👁️</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="confirmPassword" placeholder="Re-enter your password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">👁️</button>
+          </div>
+
+          <!-- Password Strength Indicator -->
+          <div class="password-strength" id="passwordStrength" style="margin-bottom: 20px; display: none;">
+            <div style="display: flex; gap: 4px; margin-bottom: 6px;">
+              <div class="strength-bar" style="flex: 1; height: 3px; background: var(--bg-elevated); border-radius: 2px; transition: var(--transition-base);"></div>
+              <div class="strength-bar" style="flex: 1; height: 3px; background: var(--bg-elevated); border-radius: 2px; transition: var(--transition-base);"></div>
+              <div class="strength-bar" style="flex: 1; height: 3px; background: var(--bg-elevated); border-radius: 2px; transition: var(--transition-base);"></div>
+              <div class="strength-bar" style="flex: 1; height: 3px; background: var(--bg-elevated); border-radius: 2px; transition: var(--transition-base);"></div>
+            </div>
+            <span class="strength-text" style="font-size: 11px; color: var(--text-muted);"></span>
+          </div>
+
+          <div class="checkbox-wrapper" style="margin-bottom: 24px;">
+            <input type="checkbox" id="terms" required>
+            <label for="terms" style="font-size: 13px; color: var(--text-secondary);">I agree to the <a href="#" style="color: var(--primary); text-decoration: none;">Terms of Service</a></label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerBtn">
+            <span class="spinner"></span>
+            <span class="btn-text">Create Account</span>
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <div class="auth-footer">
+          Already have an account? <a onclick="electronAPI.navigateTo('login')">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    function togglePassword(fieldId) {
+      const field = document.getElementById(fieldId);
+      const btn = field.nextElementSibling;
+      if (field.type === 'password') {
+        field.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        field.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function showAlert(type, message) {
+      const alert = document.getElementById('registerAlert');
+      alert.className = `auth-alert show alert-${type}`;
+      alert.querySelector('.alert-icon').textContent = type === 'error' ? '⚠️' : '✅';
+      alert.querySelector('.alert-message').textContent = message;
+    }
+
+    function showToast(type, message) {
+      const container = document.getElementById('toastContainer');
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <span class="toast-icon">${icons[type]}</span>
+        <span class="toast-message">${message}</span>
+        <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    // Password strength checker
+    document.getElementById('password').addEventListener('input', function() {
+      const strength = document.getElementById('passwordStrength');
+      const bars = strength.querySelectorAll('.strength-bar');
+      const text = strength.querySelector('.strength-text');
+      const val = this.value;
+      
+      strength.style.display = val.length > 0 ? 'block' : 'none';
+      
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val) && /[^A-Za-z0-9]/.test(val)) score++;
+      
+      const colors = ['var(--danger)', 'var(--warning)', 'var(--info)', 'var(--success)'];
+      const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+      
+      bars.forEach((bar, i) => {
+        bar.style.background = i < score ? colors[score - 1] : 'var(--bg-elevated)';
+      });
+      
+      text.textContent = score > 0 ? `Password strength: ${labels[score - 1]}` : '';
+      text.style.color = score > 0 ? colors[score - 1] : 'var(--text-muted)';
+    });
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('registerBtn');
+      
+      const fullName = document.getElementById('fullName').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const role = document.getElementById('role').value;
+
+      if (password !== confirmPassword) {
+        showAlert('error', 'Passwords do not match');
+        return;
+      }
+
+      if (password.length < 6) {
+        showAlert('error', 'Password must be at least 6 characters');
+        return;
+      }
+
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      try {
+        await new Promise(r => setTimeout(r, 1000));
+        const result = await electronAPI.register({ fullName, username, password, role });
+        
+        if (result.success) {
+          showAlert('success', result.message);
+          showToast('success', 'Account created! Redirecting to login...');
+          await new Promise(r => setTimeout(r, 1500));
+          electronAPI.navigateTo('login');
+        } else {
+          showAlert('error', result.message);
+          btn.classList.remove('loading');
+          btn.disabled = false;
+        }
+      } catch (err) {
+        showAlert('error', 'An error occurred. Please try again.');
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('fullName').focus();
+  </script>
+</body>
+</html>

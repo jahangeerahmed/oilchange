@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oil Change Manager - Login</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div class="titlebar-title">
+      <span class="oil-icon">🛢️</span>
+      Oil Change Manager
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" onclick="electronAPI.minimizeWindow()">─</button>
+      <button class="titlebar-btn" onclick="electronAPI.maximizeWindow()">☐</button>
+      <button class="titlebar-btn close" onclick="electronAPI.closeWindow()">✕</button>
+    </div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Left Brand Panel -->
+    <div class="auth-brand">
+      <div class="oil-droplets">
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+        <div class="oil-droplet"></div>
+      </div>
+      <div class="brand-content">
+        <div class="brand-logo">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4C32 4 24 16 24 24C24 28.4183 27.5817 32 32 32C36.4183 32 40 28.4183 40 24C40 16 32 4 32 4Z" fill="currentColor" opacity="0.9"/>
+            <rect x="20" y="34" width="24" height="22" rx="4" fill="currentColor"/>
+            <rect x="26" y="40" width="12" height="4" rx="1" fill="#d97706" opacity="0.5"/>
+            <rect x="26" y="48" width="8" height="4" rx="1" fill="#d97706" opacity="0.5"/>
+            <circle cx="32" cy="28" r="3" fill="#d97706" opacity="0.6"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">Oil<span>Change</span></h1>
+        <p class="brand-subtitle">Professional Oil Change<br>Management System</p>
+        
+        <div class="brand-features">
+          <div class="brand-feature">
+            <div class="brand-feature-icon">📊</div>
+            <div class="brand-feature-text">
+              <strong>Real-time Dashboard</strong>
+              Track services, revenue & performance
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="brand-feature-icon">📅</div>
+            <div class="brand-feature-text">
+              <strong>Smart Scheduling</strong>
+              Automated appointment management
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="brand-feature-icon">📦</div>
+            <div class="brand-feature-text">
+              <strong>Inventory Control</strong>
+              Never run out of essential supplies
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-wrapper">
+        <div class="auth-form-header">
+          <h2>Welcome Back 👋</h2>
+          <p>Sign in to your account to manage your oil change operations</p>
+        </div>
+
+        <div id="loginAlert" class="auth-alert">
+          <span class="alert-icon"></span>
+          <span class="alert-message"></span>
+        </div>
+
+        <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <span class="input-icon">👤</span>
+            <input type="text" class="form-input" id="username" placeholder="Enter your username" autocomplete="off" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+          </div>
+
+          <div class="remember-row">
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="remember">
+              <label for="remember">Remember me</label>
+            </div>
+            <a class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+            <span class="spinner"></span>
+            <span class="btn-text">Sign In</span>
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <div class="auth-footer">
+          Don't have an account? <a onclick="electronAPI.navigateTo('register')">Create Account</a>
+        </div>
+
+        <div style="margin-top: 24px; padding: 16px; background: var(--bg-base); border-radius: var(--radius-md); border: 1px dashed var(--border-default);">
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Demo Credentials</p>
+          <p style="font-size: 13px; color: var(--text-secondary);">Username: <strong style="color: var(--primary);">admin</strong> &nbsp;|&nbsp; Password: <strong style="color: var(--primary);">admin123</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    function togglePassword() {
+      const pwd = document.getElementById('password');
+      const btn = document.querySelector('.password-toggle');
+      if (pwd.type === 'password') {
+        pwd.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        pwd.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function showAlert(type, message) {
+      const alert = document.getElementById('loginAlert');
+      alert.className = `auth-alert show alert-${type}`;
+      alert.querySelector('.alert-icon').textContent = type === 'error' ? '⚠️' : '✅';
+      alert.querySelector('.alert-message').textContent = message;
+    }
+
+    function showToast(type, message) {
+      const container = document.getElementById('toastContainer');
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <span class="toast-icon">${icons[type]}</span>
+        <span class="toast-message">${message}</span>
+        <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        // Simulate network delay for UX
+        await new Promise(r => setTimeout(r, 800));
+        const result = await electronAPI.login({ username, password });
+        
+        if (result.success) {
+          showToast('success', 'Login successful! Redirecting...');
+          await new Promise(r => setTimeout(r, 500));
+          electronAPI.navigateTo('dashboard');
+        } else {
+          showAlert('error', result.message);
+          btn.classList.remove('loading');
+          btn.disabled = false;
+        }
+      } catch (err) {
+        showAlert('error', 'An error occurred. Please try again.');
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    }
+
+    // Auto-focus username field
+    document.getElementById('username').focus();
+  </script>
+</body>
+</html>

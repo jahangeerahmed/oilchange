@@ -1,0 +1,15 @@
+{
+  "name": "oil-change-manager",
+  "version": "1.0.0",
+  "description": "Professional Oil Change Management System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "author": "Oil Change Admin",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3"
+  }
+}

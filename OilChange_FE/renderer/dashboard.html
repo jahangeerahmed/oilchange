@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oil Change Manager - Dashboard</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div class="titlebar-title">
+      <span class="oil-icon">🛢️</span>
+      Oil Change Manager — Dashboard
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" onclick="electronAPI.minimizeWindow()">─</button>
+      <button class="titlebar-btn" onclick="electronAPI.maximizeWindow()">☐</button>
+      <button class="titlebar-btn close" onclick="electronAPI.closeWindow()">✕</button>
+    </div>
+  </div>
+
+  <div class="dashboard-layout">
+    <!-- ====== SIDEBAR ====== -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle sidebar">◀</button>
+      
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4C32 4 24 16 24 24C24 28.4183 27.5817 32 32 32C36.4183 32 40 28.4183 40 24C40 16 32 4 32 4Z" fill="currentColor" opacity="0.9"/>
+            <rect x="20" y="34" width="24" height="22" rx="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="sidebar-brand">
+          <h3>Oil<span>Change</span></h3>
+          <p>Management System</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Main -->
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <button class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Dashboard</span>
+          </button>
+          <button class="nav-item" data-page="appointments">
+            <span class="nav-icon">📅</span>
+            <span class="nav-text">Appointments</span>
+            <span class="nav-badge">4</span>
+          </button>
+          <button class="nav-item" data-page="services">
+            <span class="nav-icon">🔧</span>
+            <span class="nav-text">Services</span>
+          </button>
+        </div>
+
+        <!-- Management -->
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <button class="nav-item" data-page="customers">
+            <span class="nav-icon">👥</span>
+            <span class="nav-text">Customers</span>
+          </button>
+          <button class="nav-item" data-page="vehicles">
+            <span class="nav-icon">🚗</span>
+            <span class="nav-text">Vehicles</span>
+          </button>
+          <button class="nav-item" data-page="inventory">
+            <span class="nav-icon">📦</span>
+            <span class="nav-text">Inventory</span>
+            <span class="nav-badge" style="background: var(--danger);">2</span>
+          </button>
+          <button class="nav-item" data-page="employees">
+            <span class="nav-icon">🧑‍🔧</span>
+            <span class="nav-text">Employees</span>
+          </button>
+        </div>
+
+        <!-- Financial -->
+        <div class="nav-section">
+          <div class="nav-section-title">Financial</div>
+          <button class="nav-item" data-page="invoices">
+            <span class="nav-icon">🧾</span>
+            <span class="nav-text">Invoices</span>
+          </button>
+          <button class="nav-item" data-page="revenue">
+            <span class="nav-icon">💰</span>
+            <span class="nav-text">Revenue</span>
+          </button>
+          <button class="nav-item" data-page="pricing">
+            <span class="nav-icon">🏷️</span>
+            <span class="nav-text">Pricing</span>
+          </button>
+        </div>
+
+        <!-- Reports -->
+        <div class="nav-section">
+          <div class="nav-section-title">Insights</div>
+          <button class="nav-item" data-page="reports">
+            <span class="nav-icon">📈</span>
+            <span class="nav-text">Reports</span>
+          </button>
+          <button class="nav-item" data-page="analytics">
+            <span class="nav-icon">🔍</span>
+            <span class="nav-text">Analytics</span>
+          </button>
+        </div>
+
+        <!-- System -->
+        <div class="nav-section">
+          <div class="nav-section-title">System</div>
+          <button class="nav-item" data-page="settings">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text">Settings</span>
+          </button>
+          <button class="nav-item" data-page="help">
+            <span class="nav-icon">❓</span>
+            <span class="nav-text">Help & Support</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card" id="userCard">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Admin User</div>
+            <div class="user-role" id="userRole">Administrator</div>
+          </div>
+        </div>
+        <button class="nav-item" onclick="handleLogout()" style="margin-top: 8px; color: var(--danger);">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-text">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <div class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="header-greeting" id="greeting">Good Morning, Admin! ☀️</h1>
+          <p class="header-date" id="headerDate">Loading...</p>
+        </div>
+        <div class="header-right">
+          <div class="header-search">
+            <span class="header-search-icon">🔍</span>
+            <input type="text" placeholder="Search customers, services...">
+          </div>
+          <button class="header-btn" title="Notifications">
+            🔔
+            <span class="notification-dot"></span>
+          </button>
+          <button class="header-btn" title="Quick Add">➕</button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content (SPA — rendered by page modules) -->
+      <div class="dashboard-content" id="dashboardContent">
+        <div style="display:flex;align-items:center;justify-content:center;height:300px;color:var(--text-muted);">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- SPA Router -->
+  <script src="js/router.js"></script>
+
+  <!-- Page Modules -->
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/appointments.js"></script>
+  <script src="js/pages/services.js"></script>
+  <script src="js/pages/customers.js"></script>
+  <script src="js/pages/vehicles.js"></script>
+  <script src="js/pages/inventory.js"></script>
+  <script src="js/pages/employees.js"></script>
+  <script src="js/pages/invoices.js"></script>
+  <script src="js/pages/revenue.js"></script>
+  <script src="js/pages/pricing.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/pages/analytics.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/pages/help.js"></script>
+
+  <script>
+    // ========== SIDEBAR ==========
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggle = document.querySelector('.sidebar-toggle');
+      sidebar.classList.toggle('collapsed');
+      toggle.textContent = sidebar.classList.contains('collapsed') ? '▶' : '◀';
+    }
+
+    // ========== DATE/TIME ==========
+    function updateDateTime() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('headerDate').textContent = now.toLocaleDateString('en-US', options) + ' · ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // ========== LOGOUT ==========
+    async function handleLogout() {
+      await electronAPI.logout();
+      electronAPI.navigateTo('login');
+    }
+
+    // ========== TOAST ==========
+    function showToast(type, message) {
+      const container = document.getElementById('toastContainer');
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <span class="toast-icon">${icons[type]}</span>
+        <span class="toast-message">${message}</span>
+        <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 3000);
+    }
+
+    // ========== APP INIT ==========
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load user info
+      try {
+        const user = await electronAPI.getCurrentUser();
+        if (user) {
+          document.getElementById('userName').textContent = user.fullName;
+          document.getElementById('userRole').textContent = user.role;
+          document.getElementById('userAvatar').textContent = user.fullName.charAt(0).toUpperCase();
+        }
+      } catch (e) { console.error('Failed to load user:', e); }
+
+      // Start clock
+      updateDateTime();
+      setInterval(updateDateTime, 60000);
+
+      // Initialize SPA router and navigate to dashboard
+      initRouter();
+      navigateToPage('dashboard');
+    });
+  </script>
+</body>
+</html>
